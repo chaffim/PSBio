@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PSBio - Marcus Chaffim</title>
+    <style>
+        /* --- Reset & base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: #1e1e1e;
+            background: #ffffff;
+            padding: 16px clamp(12px, 3vw, 40px);
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 100%;
+            background: #ffffff;
+            padding: 24px clamp(12px, 3vw, 48px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- Logo no topo (100x100 quadrado) --- */
+        .logo-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .logo-container img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* --- Tipografia --- */
+        .main-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #003366;
+            text-align: center;
+            border-bottom: 3px solid #e6edf3;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+            width: 100%;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            color: #1e1e1e;
+            text-align: center;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #006633;
+            text-align: center;
+            word-break: break-word;
+            margin-bottom: 6px;
+        }
+
+        .course-badge {
+            display: inline-block;
+            background: #e6edf3;
+            color: #003366;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 3px 14px;
+            border-radius: 20px;
+            margin: 4px 0 8px 0;
+        }
+
+        .prof-info {
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        .prof-info .prof-link {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 0.88rem;
+            color: #3a4a5a;
+        }
+
+        section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 28px;
+            margin-bottom: 8px;
+            color: #1e1e1e;
+            text-align: left;
+            width: 100%;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            color: #3a4a5a;
+            margin-top: -4px;
+            margin-bottom: 12px;
+            width: 100%;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 7px;
+            color: #003366;
+            width: 100%;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 6px;
+            color: #006633;
+            width: 100%;
+        }
+
+        p {
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            color: #1e1e1e;
+        }
+
+        .highlight {
+            font-weight: 600;
+            color: #1e1e1e;
+        }
+
+        strong {
+            color: #003366;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 0.92em;
+            background: #eef3f8;
+            color: #003366;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+
+        /* --- Links padrão --- */
+        a {
+            color: #0066cc;
+            text-decoration: underline;
+            word-break: break-word;
+            transition: color 0.15s;
+        }
+
+        a:hover {
+            color: #003366;
+        }
+
+        .link-list {
+            list-style: none;
+            padding: 0;
+            margin: 6px 0 14px 0;
+            width: 100%;
+            text-align: left;
+        }
+
+        .link-list li {
+            margin-bottom: 6px;
+            font-size: 1.02rem;
+            color: #1e1e1e;
+        }
+
+        .link-list li a {
+            font-weight: 500;
+        }
+
+        /* --- Detalhes em grade (responsivo para qualquer largura) --- */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: minmax(190px, 260px) 1fr;
+            gap: 6px 20px;
+            margin: 12px 0 8px 0;
+            padding: 14px 18px;
+            background: #f7f9fc;
+            border-radius: 10px;
+            border-left: 4px solid #003366;
+            width: 100%;
+            align-items: baseline;
+        }
+
+        .detail-row {
+            display: contents;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #003366;
+            text-align: left;
+            padding: 2px 0;
+        }
+
+        .detail-value {
+            color: #1e1e1e;
+            text-align: left;
+            padding: 2px 0;
+        }
+
+        .detail-full {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            padding: 6px 0 0 0;
+            border-top: 1px dashed #dce3ec;
+            margin-top: 4px;
+        }
+
+        .detail-full .detail-label {
+            min-width: 190px;
+        }
+
+        .prereq-list {
+            list-style: disc;
+            padding-left: 20px;
+            margin-top: 4px;
+            width: 100%;
+        }
+
+        .prereq-list li {
+            margin-bottom: 2px;
+        }
+
+        .prereq-note {
+            display: block;
+            font-size: 0.9rem;
+            color: #3a4a5a;
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        /* --- Listas de ementa, objetivos, programa, apoio e bibliografia --- */
+        .content-list {
+            width: 100%;
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .content-list li {
+            margin-bottom: 6px;
+            font-size: 1.02rem;
+            color: #1e1e1e;
+        }
+
+        .content-list li strong {
+            color: #003366;
+        }
+
+        .support-box {
+            width: 100%;
+            margin: 6px 0 14px 0;
+            padding: 14px 18px;
+            background: #f7f9fc;
+            border-radius: 10px;
+            border-left: 4px solid #006633;
+        }
+
+        .support-box p {
+            margin-bottom: 8px;
+            font-size: 0.98rem;
+        }
+
+        .support-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .bib-item {
+            margin-bottom: 10px;
+            font-size: 0.98rem;
+            padding-left: 4px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .bib-item strong {
+            color: #003366;
+        }
+
+        /* --- Barra de navegação de cada seção (Topo + Wiki + GitHub) --- */
+        .section-nav {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #e6edf3;
+            font-size: 0.82rem;
+            color: #5a6a7a;
+        }
+
+        .section-nav a {
+            color: #003366;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .section-nav a:hover {
+            color: #006633;
+            text-decoration: underline;
+        }
+
+        .sep {
+            color: #8a9aaa;
+            margin: 0 4px;
+        }
+
+        /* --- Rodapé principal (duas linhas) --- */
+        .footer {
+            margin-top: 32px;
+            font-size: 0.85rem;
+            color: #1e1e1e;
+            border-top: 2px solid #e6edf3;
+            padding-top: 18px;
+            text-align: center;
+            width: 100%;
+            line-height: 1.8;
+        }
+
+        .footer-line {
+            margin-bottom: 4px;
+        }
+
+        .footer-line:last-child {
+            margin-bottom: 0;
+            color: #3a4a5a;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: underline;
+        }
+
+        .footer a:hover {
+            color: #003366;
+        }
+
+        /* --- Responsivo --- */
+        @media (max-width: 640px) {
+            body {
+                padding: 12px 10px;
+            }
+            .container {
+                padding: 16px 8px;
+            }
+            .main-title,
+            .subhead {
+                font-size: 1rem;
+            }
+            h2 {
+                font-size: 1.15rem;
+            }
+            h3 {
+                font-size: 1.05rem;
+            }
+            p,
+            .link-list li,
+            .detail-value,
+            .content-list li,
+            .bib-item {
+                font-size: 0.96rem;
+            }
+            .detail-grid {
+                grid-template-columns: minmax(130px, 170px) 1fr;
+                gap: 4px 10px;
+                padding: 12px 14px;
+            }
+            .support-box {
+                padding: 12px 14px;
+            }
+            .course-title {
+                font-size: 1.15rem;
+            }
+            .logo-container img {
+                width: 80px;
+                height: 80px;
+            }
+            .footer,
+            .section-nav,
+            .prof-info .prof-link {
+                font-size: 0.78rem;
+            }
+            .content-list {
+                padding-left: 16px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            body {
+                padding: 8px 6px;
+            }
+            .container {
+                padding: 12px 6px;
+            }
+            .main-title,
+            .subhead {
+                font-size: 0.95rem;
+            }
+            .detail-grid {
+                grid-template-columns: 1fr;
+                padding: 10px 12px;
+            }
+            .course-title {
+                font-size: 1rem;
+            }
+            .logo-container img {
+                width: 60px;
+                height: 60px;
+            }
+            .footer,
+            .section-nav,
+            .prof-info .prof-link {
+                font-size: 0.72rem;
+            }
+            .content-list {
+                padding-left: 12px;
+            }
+        }
+    </style>
+</head>
+<body id="topo">
+
+    <div class="container">
+
+        <!-- CABEÇALHO -->
+        <div class="logo-container">
+            <img
+                src="https://raw.githubusercontent.com/chaffim/PSBio/main/logos/PSBio-logo_new.png"
+                alt="PSBio Logo"
+                width="100"
+                height="100"
+                onerror="this.parentElement.style.display='none'"
+            />
+        </div>
+
+        <div class="main-title">
+            PSBio — Processamento de Sinais Biológicos
+        </div>
+
+        <p class="subhead">
+            <strong>Disciplina Optativa de Graduação em Engenharia Eletrônica</strong><br />
+            Faculdade de Ciências e Tecnologias em Engenharia - FCTE<br />
+            Universidade de Brasília – UnB
+        </p>
+
+        <p class="course-title">
+            FGA0014 – PROCESSAMENTO DE SINAIS BIOLÓGICOS
+        </p>
+
+        <span class="course-badge">Componente Curricular Optativo — Engenharia Eletrônica (FCTE/UnB)</span>
+
+        <p class="prof-info">
+            <span class="highlight">Prof. Marcus Chaffim</span><br />
+            <span class="prof-link">
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span class="sep">|</span>
+                <a href="https://orcid.org/0000-0001-5876-9910" target="_blank" rel="noopener noreferrer">ORCID</a>
+                <span class="sep">|</span>
+                <a href="https://www.linkedin.com/in/chaffim/?locale=en-US" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <span class="sep">|</span>
+                <a href="https://scholar.google.com.br/citations?user=Dp-Z0gcAAAAJ&hl=pt-BR" target="_blank" rel="noopener noreferrer">Google Acadêmico</a>
+                <span class="sep">|</span>
+                <a href="https://linktr.ee/chaffim" target="_blank" rel="noopener noreferrer">Linktree</a>
+            </span>
+        </p>
+
+        <!-- ========== PLANO DE ENSINO E INFORMAÇÕES DA OFERTA ========== -->
+        <section id="plano-de-ensino">
+            <h2>📄 Plano de Ensino 2024-02 e Informações da Oferta</h2>
+            <p class="section-subtitle">Processamento de Sinais Biológicos — Análise Matemática, Representação Tempo-Frequência e Sinais Eletrofisiológicos (ECG, EEG e EMG)</p>
+
+            <ul class="link-list">
+                <li>
+                    <a href="https://github.com/chaffim/PSBio/tree/main/docs" target="_blank" rel="noopener noreferrer">
+                        Acesse o plano de ensino e os documentos da disciplina (pasta docs/ no GitHub)
+                    </a>
+                </li>
+                <li>
+                    <a href="https://sigaa.unb.br/sigaa/link/public/ensino/visualizarComponente/176537" target="_blank" rel="noopener noreferrer">
+                        SIGAA - Resumo do Componente Curricular (Código: FGA0014)
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/chaffim/PSBio/wiki" target="_blank" rel="noopener noreferrer">
+                        Acesse a Wiki da disciplina (PSBio – Wiki no GitHub)
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/chaffim/PSBio" target="_blank" rel="noopener noreferrer">
+                        Acesse o repositório de scripts, materiais e exemplos (GitHub PSBio)
+                    </a>
+                </li>
+            </ul>
+
+            <div class="detail-grid">
+                <div class="detail-row">
+                    <span class="detail-label">Semestre de referência</span>
+                    <span class="detail-value">2024/02 — Turma 01 (<code>35T45</code>)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Código / Natureza</span>
+                    <span class="detail-value"><strong>FGA0014</strong> — Processamento de Sinais Biológicos (Optativa)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Modalidade</span>
+                    <span class="detail-value">Presencial (aulas expositivas teóricas e práticas computacionais)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Créditos</span>
+                    <span class="detail-value">4 integralizáveis (60 horas totais)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Carga horária semanal</span>
+                    <span class="detail-value">8 horas (4 horas em sala de aula; 4 horas de estudo)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Atendimento extraclasse</span>
+                    <span class="detail-value">FCTE / UED, Sala 11 — quinta-feira, 12h50 às 13h50 (mediante agendamento prévio)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Ambiente virtual (Moodle)</span>
+                    <span class="detail-value"><a href="https://aprender3.unb.br/course/view.php?id=24306" target="_blank" rel="noopener noreferrer">Aprender3 UnB</a> — Sala: <em>PSBio &rarr; Processamento de Sinais Biológicos</em> (apoio complementar via Microsoft Teams)</span>
+                </div>
+
+                <div class="detail-full">
+                    <span class="detail-label">Pré-requisitos</span>
+                    <div class="detail-value">
+                        Para cursar a disciplina, é necessário ter sido aprovado em <strong>ambas</strong> as seguintes disciplinas:
+                        <ul class="prereq-list">
+                            <li><strong>FGA0157</strong> – Probabilidade e Estatística Aplicadas à Engenharia; <strong>E</strong></li>
+                            <li><strong>CIC0004</strong> – Algoritmos e Programação de Computadores.</li>
+                        </ul>
+                        <span class="prereq-note">Pré-requisitos aprovados na 50ª Reunião do Colegiado do Curso de Engenharia Eletrônica da Faculdade de Ciências e Tecnologias em Engenharia (FCTE/UnB). No Plano de Ensino 2024/02 constava o pré-requisito anterior FGA 206172 (Processamento de Sinais).</span>
+                    </div>
+                </div>
+
+                <div class="detail-full">
+                    <span class="detail-label">Conhecimentos prévios desejáveis</span>
+                    <div class="detail-value">
+                        Probabilidade e estatística (função densidade de probabilidade e conceitos correlatos), sinais e sistemas lineares, álgebra linear (espaços vetoriais, operações básicas com vetores e matrizes, reais e complexas), matemática superior (séries de potências, variáveis complexas e Transformadas Z e de Fourier) e lógica de programação de computadores (computação básica).
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/PSBio/wiki" target="_blank" rel="noopener noreferrer">Wiki PSBio</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== EMENTA ========== -->
+        <section id="ementa">
+            <h2>📘 Ementa</h2>
+            <ol class="content-list">
+                <li>Conceitos básicos de sinais e sistemas em tempo discreto;</li>
+                <li>Introdução aos sinais biomédicos;</li>
+                <li>Formação, aquisição e propriedades dos sinais eletroencefalográficos (EEG), eletrocardiográficos (ECG) e eletromiográficos (EMG);</li>
+                <li>Digitalização de sinais; Conceitos de processamento digital de sinais;</li>
+                <li>Transformadas, convolução, correlação, filtros digitais;</li>
+                <li>Filtragem (redução de ruído) em sinais biomédicos;</li>
+                <li>Aplicações de sinais biomédicos e extração de parâmetros de interesse.</li>
+            </ol>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/PSBio/wiki" target="_blank" rel="noopener noreferrer">Wiki PSBio</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== OBJETIVOS ========== -->
+        <section id="objetivos">
+            <h2>🎯 Objetivos</h2>
+            <ul class="content-list">
+                <li>Apresentar a formulação matemática para manipulação de sinais biológicos de uma ou mais dimensões;</li>
+                <li>Capacitar o aluno a aplicar a teoria de processamento digital de sinais ao contexto de sinais biomédicos;</li>
+                <li>Proporcionar conhecimentos básicos para o cálculo numérico de operações sobre sinais eletrofisiológicos;</li>
+                <li>Desenvolver manipulações sobre sinais multidimensionais a serem processados usando ferramentas computacionais;</li>
+                <li>Elaborar análises de sistemas computacionais baseados no uso de sinais eletrofisiológicos multidimensionais para extração de parâmetros de interesse;</li>
+                <li>Fixar conceitos e metodologias que propiciem estudos avançados na área de processamento de sinais biológicos.</li>
+            </ul>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/PSBio/wiki" target="_blank" rel="noopener noreferrer">Wiki PSBio</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== PROGRAMA ========== -->
+        <section id="programa">
+            <h2>📖 Programa</h2>
+            <ol class="content-list">
+                <li>Introdução aos sinais biológicos;</li>
+                <li>Formação, aquisição e propriedades dos sinais eletrofisiológicos;</li>
+                <li>Revisão de sistemas lineares, transformadas ortogonais e representações lineares transformadas;</li>
+                <li>Transformada de Fourier de curto termo (STFT) e princípios de representação tempo-frequência;</li>
+                <li>Revisão de conceitos e métodos de decomposição e síntese multitaxa de sinais;</li>
+                <li>Bancos de filtros, análise multirresolução, Transformada de Wavelets Contínua (CWT) e Transformada de Wavelets Discreta (DWT);</li>
+                <li>Características temporais e espectrais dos sinais eletrocardiográficos (ECG), eletromiográficos (EMG) e eletroencefalográficos (EEG);</li>
+                <li>Detecção e extração automática de parâmetros de interesse em sinais biomédicos;</li>
+                <li>Classificadores de sinais a partir de parâmetros de interesse;</li>
+                <li>Noções de compressão de sinais eletrofisiológicos;</li>
+                <li>Aplicações de sinais biomédicos em estudos e caracterização de eventos fisiológicos.</li>
+            </ol>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/PSBio/wiki" target="_blank" rel="noopener noreferrer">Wiki PSBio</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== PLANEJAMENTO PEDAGÓGICO, FERRAMENTAS E AVALIAÇÃO ========== -->
+        <section id="materiais-apoio">
+            <h2>💻 Planejamento Pedagógico, Ferramentas e Avaliação</h2>
+            <p class="section-subtitle">
+                <strong>Ferramentas computacionais e ambientes:</strong>
+                <a href="https://www.gnu.org/software/octave/download" target="_blank" rel="noopener noreferrer">GNU Octave</a>
+                <span class="sep">&middot;</span>
+                <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer">Python 3</a>
+                <span class="sep">&middot;</span>
+                <a href="https://aprender3.unb.br/course/view.php?id=24306" target="_blank" rel="noopener noreferrer">Moodle Aprender3</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/PSBio" target="_blank" rel="noopener noreferrer">Repositório GitHub PSBio</a>
+            </p>
+
+            <div class="support-box">
+                <p>
+                    <strong>Recursos Computacionais e Dinâmica das Aulas:</strong><br />
+                    As aulas presenciais articulam fundamentos teóricos e desenvolvimento computacional utilizando <strong>GNU Octave</strong> (<a href="https://www.gnu.org/software/octave/download" target="_blank" rel="noopener noreferrer">gnu.org/software/octave/download</a>) e <strong>Python 3</strong> para cálculo numérico e plotagem de gráficos, além de atividades assíncronas com uso eventual do editor tipográfico <strong>LaTeX</strong>. Os materiais de apoio, notas de aula e entregas são gerenciados via <a href="https://aprender3.unb.br/course/view.php?id=24306" target="_blank" rel="noopener noreferrer">Moodle Aprender3</a> e Microsoft Teams.
+                </p>
+                <p>
+                    <strong>Critérios de Avaliação e Aprovação (Plano 2024/02):</strong><br />
+                    Todas as avaliações possuem caráter individual e dividem-se em: <strong>(i) Testes, Listas de Exercícios e Tarefas Computacionais</strong> ao longo do semestre, totalizando <strong>60,0 pontos</strong> (mínimo exigido: <strong>35,0 pontos</strong>); e <strong>(ii) Projeto Final Computacional</strong> (tema livre aprovado pelo docente), acompanhado de apresentação e relatório escrito no formato de artigo de conferência do <strong>IEEE</strong>, valendo <strong>40,0 pontos</strong> (mínimo exigido: <strong>20,0 pontos</strong>). Para aprovação, exige-se frequência mínima de <strong>75%</strong> nas atividades presenciais, obtenção dos mínimos por grupo avaliativo e Nota Final bruta igual ou superior a <strong>50,0 pontos</strong> (equivalente a <strong>5,0</strong> após divisão por 10 e arredondamento para a primeira casa decimal, conforme o Regimento Geral da UnB).
+                </p>
+            </div>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/PSBio/wiki" target="_blank" rel="noopener noreferrer">Wiki PSBio</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== BIBLIOGRAFIA ========== -->
+        <section id="referencias">
+            <h2>📚 Referências Bibliográficas</h2>
+
+            <div class="support-box">
+                <p>
+                    <strong>Acesso remoto via BCE-UnB:</strong> grande parte dos títulos indicados está disponível em meio digital pelas bases de e-books da Universidade de Brasília gerenciadas pela Biblioteca Central (<em>ProQuest Ebook Central</em>, <em>Minha Biblioteca</em> e <em>Biblioteca Virtual Pearson</em>). Para visualizar, utilize suas credenciais institucionais (<strong>CPF</strong> e <strong>senha de empréstimo de livros</strong> usada na BCE-UnB) conforme orientações disponíveis na página de <a href="https://bce.unb.br/bases-de-dados-de-acesso-restrito/" target="_blank" rel="noopener noreferrer">Bases de Dados e Ebooks de Acesso Restrito da BCE-UnB</a>.
+                </p>
+                <p>
+                    Para consulta a outros títulos e serviços digitais, acesse o <a href="https://www.bce.unb.br/" target="_blank" rel="noopener noreferrer">sítio principal da BCE-UnB</a>.
+                </p>
+            </div>
+
+            <h3>Bibliografia Básica</h3>
+
+            <div class="bib-item">
+                <strong>[1] L. Sörnmo e P. Laguna</strong>, <em>Bioelectrical Signal Processing in Cardiac and Neurological Applications</em>. Elsevier Science &amp; Technology, 2005. ISBN: 9781493301454. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=317027" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[2] P. S. R. Diniz, E. A. B. Silva e S. L. Netto</strong>, <em>Processamento Digital de Sinais: Projeto e Análise de Sistemas</em>, 2ª ed. Porto Alegre: Bookman, 2014. ISBN: 9788582601242. <a href="https://integrada.minhabiblioteca.com.br/books/9788582601242" target="_blank" rel="noopener noreferrer">Minha Biblioteca (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[3] M. Vetterli e J. Kovačević</strong>, <em>Wavelets and Subband Coding</em>. Prentice-Hall, 1995 (Open Access). ISBN: 9781484886991. <a href="https://www.waveletsandsubbandcoding.org/Repository/VetterliKovacevic95_Manuscript.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+            </div>
+            <div class="bib-item">
+                <strong>[4] C. M. Bishop</strong>, <em>Pattern Recognition and Machine Learning</em>. Springer, 2006 (Open Access). ISBN: 978-0387-31073-2. <a href="https://www.microsoft.com/en-us/research/uploads/prod/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+            </div>
+            <div class="bib-item">
+                <strong>[5] P. P. Vaidyanathan</strong>, <em>Multirate Systems and Filter Banks</em>. Prentice-Hall Signal Processing Series. Englewood Cliffs, N.J.: Prentice Hall, 1992. ISBN: 978-0136057185.
+            </div>
+            <div class="bib-item">
+                <strong>[6] R. M. Rangayyan e S. Krishnan</strong>, <em>Biomedical Signal Analysis</em>, 3rd ed. Wiley-IEEE Press, 2024. ISBN: 978-1119825852.
+            </div>
+            <div class="bib-item">
+                <strong>[7] E. N. Bruce</strong>, <em>Biomedical Signal Processing and Signal Modeling</em>. New York: Wiley, 2001. ISBN: 978-0471345404.
+            </div>
+            <div class="bib-item">
+                <strong>[8] G. Clifford</strong>, <em>Advanced Methods and Tools for ECG Data Analysis</em>. Artech House, 2006. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=338739" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[9] R. Merletti e D. Farina</strong> (eds.), <em>Surface Electromyography: Physiology, Engineering, and Applications</em>. John Wiley &amp; Sons, 2016. ISBN: 978-1118987025.
+            </div>
+            <div class="bib-item">
+                <strong>[10] S. Siuly, Y. Li e Y. Zhang</strong>, <em>EEG Signal Analysis and Classification: Techniques and Applications</em>. Springer, 2017. ISBN: 978-3319476520.
+            </div>
+            <div class="bib-item">
+                <strong>[11] A. Subasi</strong>, <em>Practical Guide for Biomedical Signals Analysis Using Machine Learning Techniques: A MATLAB Based Approach</em>. Academic Press, 2019. ISBN: 978-0128174449.
+            </div>
+            <div class="bib-item">
+                <strong>[12] S. L. Brunton e J. N. Kutz</strong>, <em>Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control</em>. Cambridge University Press, 2019. ISBN: 978-1108422093.
+            </div>
+            <div class="bib-item">
+                <strong>[13] K. Najarian e R. Splinter</strong>, <em>Biomedical Signal and Image Processing</em>, 2nd ed. CRC Press, 2012. ISBN: 978-1439870334.
+            </div>
+            <div class="bib-item">
+                <strong>[14] L. Hu e Z. Zhang</strong> (eds.), <em>EEG Signal Processing and Feature Extraction</em>. Springer Singapore, 2019. ISBN: 978-9811391125.
+            </div>
+            <div class="bib-item">
+                <strong>[15] M. X. Cohen</strong>, <em>Analyzing Neural Time Series Data: Theory and Practice</em>. MIT Press, 2014. ISBN: 978-0262019873.
+            </div>
+            <div class="bib-item">
+                <strong>[16] K. Sayood</strong>, <em>Introduction to Data Compression</em>, 3rd ed. Elsevier Science &amp; Technology, 2005. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=333990" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[17] I. M. Pu</strong>, <em>Fundamental Data Compression</em>. Elsevier Science &amp; Technology, 2005. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=313638" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+
+            <h3>Bibliografia Complementar</h3>
+
+            <div class="bib-item">
+                <strong>[18] M. Vetterli, J. Kovačević e V. K. Goyal</strong>, <em>Foundations of Signal Processing</em>. Cambridge University Press, 2014 (Open Access). ISBN: 9781107038608. <a href="http://fourierandwavelets.org/FSP_v1.1_2014.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+            </div>
+            <div class="bib-item">
+                <strong>[19] J. Kovačević, V. K. Goyal e M. Vetterli</strong>, <em>Fourier and Wavelet Signal Processing</em>. Fourier and Wavelets.org, pp. 1–294, 2013 (Open Access). <a href="http://fourierandwavelets.org/FWSP_a3.2_2013.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+            </div>
+            <div class="bib-item">
+                <strong>[20] A. V. Oppenheim e R. W. Schafer</strong>, <em>Processamento em Tempo Discreto de Sinais</em>. Pearson Brasil, 2013. ISBN: 9788581431024. <a href="https://plataforma.bvirtual.com.br/Leitor/Publicacao/3625/pdf/" target="_blank" rel="noopener noreferrer">Biblioteca Virtual Pearson (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[21] K. P. Murphy</strong>, <em>Machine Learning: A Probabilistic Perspective</em>. MIT Press, 2012. ISBN: 9780262018029. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=3339490" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[22] E. Alpaydin</strong>, <em>Introduction to Machine Learning</em>. MIT Press, 2014. ISBN: 9780262325745. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=3339851" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[23] J. Semmlow</strong>, <em>Circuits, Signals, and Systems for Bioengineers: A MATLAB-Based Introduction</em>. Elsevier Science &amp; Technology, 2005. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=232141" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[24] S. Sanei</strong>, <em>Adaptive Processing of Brain Signals</em>. John Wiley &amp; Sons, 2013. ISBN: 9780470686133. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=1207774" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[25] F. J. Theis e A. Meyer-Bäse</strong>, <em>Biomedical Signal Analysis: Contemporary Methods and Applications</em>. MIT Press, 2010. ISBN: 9780262013284. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=3339120" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[26] W. van Drongelen</strong>, <em>Signal Processing for Neuroscientists: An Introduction to the Analysis of Physiological Signals</em>. Elsevier Science &amp; Technology, 2006. ISBN: 9780123708670. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=283974" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[27] M. V. Kamath, M. Watanabe e A. Upton</strong> (eds.), <em>Heart Rate Variability (HRV) Signal Analysis: Clinical Applications</em>. Taylor &amp; Francis Group, 2012. ISBN: 9780429101410. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=1447662" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[28] D. L. Schomer e F. Lopes da Silva</strong> (eds.), <em>Niedermeyer's Electroencephalography: Basic Principles, Clinical Applications, and Related Fields</em>. Wolters Kluwer Health, 2010. ISBN: 9780781789424. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=2032003" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[29] J. L. Rojo-Álvarez et al.</strong>, <em>Digital Signal Processing with Kernel Methods</em>. John Wiley &amp; Sons, 2018. ISBN: 9781118611791. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=5210130" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[30] D. Manolakis et al.</strong>, <em>Statistical and Adaptive Signal Processing: Spectral Estimation, Signal Modeling, Adaptive Filtering and Array Processing</em>. Artech House, 2005. ISBN: 9781580536103. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=231640" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[31] L. Stanković et al.</strong>, <em>Time-Frequency Signal Analysis with Applications</em>. Artech House, 2013. ISBN: 9781608076512. <a href="https://ebookcentral.proquest.com/lib/univbrasilia-ebooks/detail.action?docID=3002025" target="_blank" rel="noopener noreferrer">Ebook Central (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>[32] R. C. Gonzalez e R. E. Woods</strong>, <em>Processamento Digital de Imagens</em>, 3ª ed. Pearson, 2010. ISBN: 9788576054016. <a href="https://plataforma.bvirtual.com.br/Acervo/Publicacao/2608" target="_blank" rel="noopener noreferrer">Biblioteca Virtual Pearson (BCE-UnB)</a>
+            </div>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/PSBio/wiki" target="_blank" rel="noopener noreferrer">Wiki PSBio</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== RODAPÉ PRINCIPAL ========== -->
+        <footer class="footer">
+            <div class="footer-line">
+                <a href="https://github.com/chaffim/PSBio" target="_blank" rel="noopener noreferrer">PSBio</a>
+                <span class="sep">|</span>
+                <a href="https://github.com/chaffim/PSBio/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
+                <span class="sep">|</span>
+                <a href="https://sigaa.unb.br/sigaa/link/public/ensino/visualizarComponente/176537" target="_blank" rel="noopener noreferrer">SIGAA (FGA0014)</a>
+                <span class="sep">|</span>
+                <a href="https://eletronica.unb.br/" target="_blank" rel="noopener noreferrer">Engenharia Eletrônica</a>
+                <span class="sep">|</span>
+                <a href="https://fcte.unb.br/" target="_blank" rel="noopener noreferrer">Faculdade de Ciências e Tecnologias em Engenharia</a>
+                <span class="sep">|</span>
+                <a href="https://www.unb.br/" target="_blank" rel="noopener noreferrer">Universidade de Brasília</a>
+            </div>
+            <div class="footer-line">
+                &middot; Prof. Marcus Chaffim - <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
