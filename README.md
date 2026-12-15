@@ -1,5 +1,7 @@
+![UnB | FCTE | Engenharia Eletrônica](https://github.com/chaffim/unb/blob/main/logotipos/logoEngenhariaEletronicaFCTEkfg100px.png?raw=true)
+
 # PSBio
-**FGA0014 - Processamento de Sinais Biológicos (PSBio)**
+**FGA0014 - Processamento de Sinais Biológicos ([PSBio](https://github.com/chaffim/PSBio))**
 <br />
 
 *Disciplina Optativa de Graduação em Engenharia Eletrônica da Universidade de Brasília - UnB*
