@@ -1,5 +1,5 @@
 # PSBio
-**Processamento de Sinais Biológicos (PSBio)**
+**FGA0014 - Processamento de Sinais Biológicos (PSBio)**
 <br />
 
 *Disciplina Optativa de Graduação em Engenharia Eletrônica da Universidade de Brasília - UnB*
@@ -8,8 +8,7 @@
 ---
 
 
-> **Prof. Marcus Chaffim** - UnB | FCTE | Engenharia Eletrônica | [Docentes](https://eletronica.unb.br/corpo-docente/)  
-
+> **Prof. Marcus Chaffim** - [UnB](https://www.unb.br/) | [FCTE](https://fcte.unb.br/) | [Engenharia Eletrônica](https://eletronica.unb.br/) | [SIGAA](https://sigaa.unb.br/sigaa/public/docente/portal.jsf?siape=1901903) | [Docentes](https://eletronica.unb.br/corpo-docente/)  
 >> LinkedIn -- [Marcus Chaffim](https://www.linkedin.com/in/chaffim/?locale=en-US)  
 >> Google Acadêmico -- [Prof. Marcus Chaffim](https://scholar.google.com.br/citations?user=Dp-Z0gcAAAAJ&hl=pt-BR)  
 >> ORCID -- https://orcid.org/0000-0001-5876-9910  
